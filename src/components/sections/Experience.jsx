@@ -37,9 +37,7 @@ export default function Experience() {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                     <div>
-                      <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent">
-                        Step {exp.step}
-                      </span>
+                     
                       <h3 className="text-white text-xl md:text-2xl font-semibold mt-1">
                         {exp.role}
                       </h3>

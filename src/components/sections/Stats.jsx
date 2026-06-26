@@ -13,7 +13,7 @@ const iconMap = {
 
 export default function Stats() {
   return (
-    <section className="relative section-padding !py-12 md:!py-16">
+    <section className="relative section-padding !py-8 md:!py-10">
       <div className="container-custom">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {stats.map((stat, index) => {

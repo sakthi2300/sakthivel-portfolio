@@ -4,7 +4,7 @@ export const personalInfo = {
   subtitle:
     "Building intelligent AI solutions and scalable full-stack applications with modern technologies.",
   about:
-    "I am a passionate Full Stack Developer and AI enthusiast with hands-on experience in Java, Spring Boot, Angular, React, and modern AI technologies like Generative AI, LLMs, and RAG. I enjoy building scalable applications and solving real-world problems with technology.",
+    "I am a B.Tech IT graduate (2022-2026) from Sri Shakthi Institute of Engineering and Technology, Coimbatore. As a passionate Full Stack Developer and AI enthusiast, I have hands-on experience in Java, Spring Boot, Angular, React, and modern AI technologies like Generative AI, LLMs, and RAG. I enjoy building scalable applications and solving real-world problems with technology.",
   email: "s4449275@gmail.com",
   phone: "+91-6383794174",
   location: "Madurai, Tamil Nadu",
@@ -12,6 +12,7 @@ export const personalInfo = {
 };
 
 export const navLinks = [
+  { label: "Home", href: "#hero" },
   { label: "About Me", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
@@ -55,7 +56,7 @@ export const skillCategories = [
   },
   {
     title: "Backend",
-    skills: ["Spring Boot", "Node.js", "REST APIs", "WebSocket"],
+    skills: ["Spring Boot", "Node.js", "Express"],
   },
   {
     title: "AI",
@@ -105,7 +106,7 @@ export const projects = [
 
 export const experiences = [
   {
-    step: "01",
+    
     role: "Full Stack Developer Intern",
     company: "Cryscol Solution",
     period: "Nov 2025 – Feb 2026",

@@ -6,7 +6,7 @@ import { projects } from "../../data/portfolioData";
 import SectionHeading from "../ui/SectionHeading";
 import FadeIn from "../ui/FadeIn";
 
-const filters = ["All Work", "Personal Project"];
+const filters = ["Projects"];
 
 const projectGradients = [
   "from-red-600/30 via-red-500/10 to-transparent",
@@ -15,13 +15,12 @@ const projectGradients = [
 ];
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState("All Work");
+  const [activeFilter, setActiveFilter] = useState("Projects");
 
   return (
     <section id="projects" className="relative section-padding">
       <div className="container-custom">
         <SectionHeading
-          tag="Portfolio"
           title="Featured Projects"
           subtitle="Real-world applications built with modern technologies and best practices."
         />
@@ -33,11 +32,10 @@ export default function Projects() {
                 key={filter}
                 type="button"
                 onClick={() => setActiveFilter(filter)}
-                className={`px-5 py-2 text-sm font-medium tracking-wide uppercase transition-all duration-300 rounded-sm cursor-pointer ${
-                  activeFilter === filter
-                    ? "bg-accent text-white shadow-lg shadow-accent/25"
-                    : "text-gray-400 border border-white/10 hover:border-accent/30 hover:text-white"
-                }`}
+                className={`px-5 py-2 text-sm font-medium tracking-wide uppercase transition-all duration-300 rounded-sm cursor-pointer ${activeFilter === filter
+                  ? "bg-accent text-white shadow-lg shadow-accent/25"
+                  : "text-gray-400 border border-white/10 hover:border-accent/30 hover:text-white"
+                  }`}
               >
                 {filter}
               </button>
@@ -93,10 +91,10 @@ export default function Projects() {
                     <p className="text-accent/80 text-xs uppercase tracking-wider mb-3">
                       {project.subtitle}
                     </p>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    <p className="text-gray-400 text-sm leading-relaxed mb-4">
                       {project.description}
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 mt-auto">
                       {project.tech.map((tech) => (
                         <span
                           key={tech}

@@ -15,23 +15,18 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center section-padding pt-28 md:pt-32 overflow-hidden"
+      className="relative min-h-[65vh] flex items-center section-padding !py-6 pt-24 md:pt-28 overflow-hidden"
+      // className="relative min-h-[65vh] flex items-center section-padding !py-6 pt-36 md:pt- overflow-hidden"
     >
       <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute top-32 left-8 w-32 h-32 dot-pattern opacity-30 pointer-events-none" />
       <div className="absolute bottom-32 right-8 w-48 h-48 dot-pattern opacity-20 pointer-events-none" />
 
-      <div className="container-custom relative z-10">
+      <div className="container-custom relative z-10 mt-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
             <FadeIn delay={0.1}>
-              <span className="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase bg-accent/15 text-accent border border-accent/30 rounded-sm mb-6">
-                Welcome!
-              </span>
-            </FadeIn>
-
-            <FadeIn delay={0.2}>
               <h1
                 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-4"
                 style={{ fontFamily: "var(--font-serif)" }}
