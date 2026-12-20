@@ -1,0 +1,26 @@
+ .gitignore                                         |   1 [32m+[m
+ index.html                                         |   6 [31m-[m
+ public/Sakthivel-SM-Resume.pdf                     | Bin [31m0[m -> [32m74507[m bytes
+ public/hobbyhub.jpeg                               | Bin [31m0[m -> [32m68386[m bytes
+ .../sri-travels/Screenshot 2026-12-20 180153.png   | Bin [31m0[m -> [32m1889560[m bytes
+ public/project/sri-travels/sri-travels-promo.mp4   | Bin [31m0[m -> [32m5136387[m bytes
+ public/sri-travels-demo.png                        | Bin [31m0[m -> [32m553016[m bytes
+ public/v3-logo.png                                 | Bin [31m0[m -> [32m705947[m bytes
+ src/App.jsx                                        |  35 [32m+[m[31m-[m
+ src/components/layout/Footer.jsx                   |  17 [32m+[m[31m-[m
+ src/components/layout/Navbar.jsx                   | 235 [32m+++[m[31m---[m
+ src/components/sections/Contact.css                | 130 [32m++++[m
+ src/components/sections/Contact.jsx                | 359 [32m++++[m[31m-----[m
+ src/components/sections/Experience.jsx             | 112 [32m++[m[31m-[m
+ src/components/sections/Hero.jsx                   | 175 [32m++[m[31m---[m
+ src/components/sections/PortfolioCards.css         | 173 [32m+++++[m
+ src/components/sections/Projects.jsx               | 151 [32m++[m[31m--[m
+ src/components/sections/RentalShowcase.css         | 260 [32m+++++++[m
+ src/components/sections/RentalShowcase.jsx         | 126 [32m++++[m
+ src/components/sections/Services.jsx               |  31 [32m+[m
+ src/components/ui/ParticleBackground.css           |  59 [32m++[m
+ src/components/ui/ParticleBackground.jsx           | 100 [32m+[m[31m--[m
+ src/components/ui/stack.js                         | 447 [32m+++++++++++[m
+ src/data/portfolioData.js                          |  63 [32m+[m[31m-[m
+ src/index.css                                      | 824 [32m+++++++++++++++++++[m[31m--[m
+ 25 files changed, 2431 insertions(+), 873 deletions(-)
