@@ -17,15 +17,13 @@ export default function Services() {
       <div className="cards">
         {services.map(([Icon, title, description]) => (
           <article className="portfolio-card service-card" key={title}>
-            <Icon size={26} aria-hidden="true" />
+            <Icon size={24} aria-hidden="true" />
             <h3>{title}</h3>
             <p>{description}</p>
           </article>
         ))}
       </div>
-      <div className="actions">
-        <a className="btn primary" href="#contact">Discuss your project</a>
-      </div>
+     
     </section>
   );
 }

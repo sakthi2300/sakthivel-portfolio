@@ -15,6 +15,7 @@ const features = [
   [MessageCircle, "WhatsApp enquiries", "Prepare a message with the vehicle, dates and estimate for the owner."],
   [SlidersHorizontal, "Admin dashboard", "Update rates, record bookings and block maintenance dates."],
 ];
+const technologies = ["React", "Cloudflare Workers", "Workers KV", "WhatsApp"];
 
 function RentalEstimator() {
   const [category, setCategory] = useState("Sedan");
@@ -93,14 +94,16 @@ export default function RentalShowcase() {
   return (
     <article className="rental" aria-labelledby="rental-title">
       <div className="rental-intro">
-        <div>
+        <div className="rental-copy">
           <small>Featured Client Project</small>
           <h3 id="rental-title">Sri Mobile &amp; Travels</h3>
           <h4>Full-stack car rental platform</h4>
           <p>Renters need to know which cars are available and what their trip will cost.
             I connected a four-car fleet calendar to the owner’s dashboard so customers
             can check dates, estimate rent and send an enquiry through WhatsApp.</p>
-          <div className="tags">React · Cloudflare Workers · Workers KV · WhatsApp</div>
+          <ul className="tech-badges" aria-label="Technology stack">
+            {technologies.map(technology => <li key={technology}>{technology}</li>)}
+          </ul>
           <div className="actions">
             <a className="btn primary" href="#contact">Request a similar website</a>
             <a className="textlink" href={demoUrl} target="_blank" rel="noopener noreferrer">
@@ -110,17 +113,20 @@ export default function RentalShowcase() {
         </div>
         <ProjectVideo />
       </div>
-      <div className="rental-details">
-        <ul className="rental-features" id="rental-features">
-          {features.map(([Icon, title, description]) => (
-            <li key={title}>
-              <Icon size={22} aria-hidden="true" />
-              <div><h4>{title}</h4><p>{description}</p></div>
-            </li>
-          ))}
-        </ul>
-        <RentalEstimator />
-      </div>
+      <details>
+        <summary>Features &amp; rental calculator</summary>
+        <div className="rental-details">
+          <ul className="rental-features" id="rental-features">
+            {features.map(([Icon, title, description]) => (
+              <li key={title}>
+                <Icon size={22} aria-hidden="true" />
+                <div><h4>{title}</h4><p>{description}</p></div>
+              </li>
+            ))}
+          </ul>
+          <RentalEstimator />
+        </div>
+      </details>
     </article>
   );
 }

@@ -1,40 +1,43 @@
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useState, useRef, useLayoutEffect } from "react";
-import { personalInfo, navLinks } from "../../data/portfolioData";
+import { navLinks } from "../../data/portfolioData";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const menu = useRef(null);
   const header = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
 
   useLayoutEffect(() => {
     const bar = header.current;
     const root = document.documentElement;
     const sections = [...document.querySelectorAll("main > section")];
-    const destinations = sections.filter(section => section.classList.contains("block"));
     let height;
     function update() {
+      setScrolled(window.scrollY > 10);
       const current = sections.filter(section =>
         section.getBoundingClientRect().top <= height + 24
       ).at(-1);
       const bottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-      setActive(bottom ? "#contact" : current ? "#" + current.id : "");
+      const currentHash = current?.id === "projects" ? "#work" : current ? "#" + current.id : "";
+      setActive(bottom ? "#contact" : currentHash);
     }
     function measure() {
       height = bar.getBoundingClientRect().height;
       root.style.setProperty("--header-height", height + "px");
-      for (const section of destinations) {
-        const label = section.querySelector(".label, small, h2");
-        if (!label) continue;
-        const inset = label.getBoundingClientRect().top - section.getBoundingClientRect().top;
-        section.style.setProperty("--label-inset", inset + "px");
-      }
       update();
     }
     function followHash() {
       setOpen(false);
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView({ behavior: "instant" });
+      const hash = location.hash;
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        const alignTarget = () => {
+          if (location.hash === hash) target.scrollIntoView({ behavior: "instant" });
+        };
+        requestAnimationFrame(alignTarget);
+        document.fonts.ready.then(alignTarget);
+      }
       update();
     }
     measure();
@@ -49,14 +52,13 @@ export default function Navbar() {
     return () => {
       observer.disconnect();
       root.style.removeProperty("--header-height");
-      destinations.forEach(section => section.style.removeProperty("--label-inset"));
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", measure);
       window.removeEventListener("hashchange", update);
     };
   }, []);
   return (
-    <header ref={header}>
+    <header ref={header} className={scrolled ? "scrolled" : ""}>
       <nav
         className="wrap"
         onKeyDown={(e) => {
@@ -70,8 +72,8 @@ export default function Navbar() {
         }}
       >
         <a className="brand" href="#top" onClick={() => setOpen(false)}>
-          <img src="/v3-logo.png" alt="" />
-          Sakthivel S M
+          <img className="brand-logo" src="/v3-logo-black.png" alt="" width="961" height="567" />
+          <span className="brand-name">Sakthivel<span> S M</span></span>
         </a>
         <button
           ref={menu}
@@ -86,24 +88,21 @@ export default function Navbar() {
         </button>
         <div id="links" className={open ? "links open" : "links"}>
           <div className="nav-pages">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} aria-current={active === link.href ? "location" : undefined} onClick={() => setOpen(false)}>
-                {link.label}
+            {navLinks.map(link => (
+              <a key={link.href} href={link.href}
+                aria-current={active === link.href ? "location" : undefined}
+                onClick={() => setOpen(false)}>
+                {link.href === "#experience" ? "About" : link.label}
               </a>
             ))}
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener"
-              onClick={() => setOpen(false)}
-            >
-              Resume
-            </a>
+            <a className="mobile-contact" href="#contact"
+              aria-current={active === "#contact" ? "location" : undefined}
+              onClick={() => setOpen(false)}>Let's Talk <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
-        <a className="btn" href="#contact" aria-current={active === "#contact" ? "location" : undefined} onClick={() => setOpen(false)}>
-          Let's talk
-        </a>
+        <a className="btn primary" href="#contact"
+          aria-current={active === "#contact" ? "location" : undefined}
+          onClick={() => setOpen(false)}>Let's Talk <ArrowUpRight size={16} aria-hidden="true" /></a>
       </nav>
     </header>
   );

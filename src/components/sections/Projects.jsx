@@ -22,32 +22,40 @@ function ProjectVisual({ project }) {
 
 export default function Projects() {
   return (
-    <section className="block" id="work">
-      <div className="label">Portfolio</div>
-      <h2>Selected work</h2>
-      <RentalShowcase />
-      <div id="projects" className="cards">
-        {projects.map((project) => (
-          <article className="portfolio-card" key={project.id}>
-            <ProjectVisual project={project} />
-            <div className="project-body">
-              <small>{project.subtitle}</small>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              <ul className="project-features">
-                {project.features.map(feature => <li key={feature}>{feature}</li>)}
-              </ul>
-              <ul className="tech-badges" aria-label="Technology stack">
-                {project.tech.map(tech => <li key={tech}>{tech}</li>)}
-              </ul>
-              <a href={project.github} target="_blank" rel="noopener noreferrer"
-                aria-label={`View ${project.title} on GitHub (opens in a new tab)`}>
-                View on GitHub <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <>
+      <section className="block featured-work" id="work">
+        <div className="row work-heading">
+          <h2>Selected work.</h2>
+          <a href="#projects">View all projects <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
+        <RentalShowcase />
+      </section>
+      <section className="block personal-projects" id="projects">
+        <small>Portfolio</small>
+        <h2>Personal Projects</h2>
+        <div className="cards personal-projects-grid">
+          {projects.map((project) => (
+            <article className="portfolio-card" key={project.id}>
+              <ProjectVisual project={project} />
+              <div className="project-body">
+                <small>{project.subtitle}</small>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul className="project-features">
+                  {project.features.map(feature => <li key={feature}>{feature}</li>)}
+                </ul>
+                <ul className="tech-badges" aria-label="Technology stack">
+                  {project.tech.map(tech => <li key={tech}>{tech}</li>)}
+                </ul>
+                <a href={project.github} target="_blank" rel="noopener noreferrer"
+                  aria-label={`View ${project.title} on GitHub (opens in a new tab)`}>
+                  View on GitHub <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

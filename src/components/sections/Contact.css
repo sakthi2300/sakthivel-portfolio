@@ -1,18 +1,26 @@
+#contact {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height, 80px) - clamp(28px, 2.8vw, 40px) - 1.55em - 1px);
+}
+#contact .contact-direct {
+  margin-top: auto;
+}
 .contact-options, .contact form {
   width: 100%;
-  margin: 32px auto 0;
+  margin: clamp(20px, 1.7vw, 24px) auto 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: clamp(14px, 1.5vw, 20px);
 }
 .contact form[hidden] {
   display: none;
 }
 .contact-options article, .contact form {
-  background: #0a1327;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: clamp(18px, 3vw, 36px);
+  padding: clamp(16px, 2vw, 28px);
 }
 .contact-options article {
   display: flex;
@@ -20,8 +28,8 @@
   align-items: center;
 }
 .contact-options article:is(:hover, :focus-within, :has([aria-expanded="true"])) {
-  border-color: #4198ae;
-  box-shadow: 0 8px 32px #5ce6ff12;
+  border-color: var(--a);
+  box-shadow: 0 8px 32px #11111109;
 }
 .contact-options svg, .contact-links a[download] {
   color: var(--a);
@@ -49,7 +57,7 @@
   min-width: 0;
 }
 .contact form span {
-  color: #b2bfd5;
+  color: var(--muted);
   font-size: 14px;
 }
 .contact form :is(select, input, textarea) {
@@ -58,8 +66,8 @@
   min-width: 0;
   font: inherit;
   color: inherit;
-  background: #050917;
-  border: 1px solid #627499;
+  background: white;
+  border: 1px solid #888;
   border-radius: 8px;
   padding: 11px;
   min-height: 46px;
@@ -72,13 +80,13 @@
   overflow-wrap: anywhere;
 }
 .contact-links, .contact-direct {
-  column-gap: 24px;
+  column-gap: 20px;
   row-gap: 4px;
 }
 .contact-direct {
-  margin-top: 12px;
+  margin-top: 8px;
 }
-@media (max-width: 720px) {
+@media (max-width: 740px) {
   .contact-options, .contact form {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -97,7 +105,7 @@
   grid-auto-rows: 1fr;
 }
 .contact-links {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 @media (max-width: 600px) {
   .contact-links a[download] {
@@ -109,7 +117,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 740px) {
   .contact-options, .contact form {
     margin-top: 20px;
   }
@@ -121,10 +129,5 @@
   }
   .contact .contact-direct {
     margin-top: 6px;
-  }
-}
-@media (min-width: 600px) and (max-width: 720px) {
-  .contact-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

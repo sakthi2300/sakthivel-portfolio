@@ -31,7 +31,7 @@ export default function Experience() {
             <small>{job.period}</small>
             <h3>{job.role}</h3>
             <strong>{job.company}</strong>
-            <ul className="mt-3 list-disc pl-5 space-y-2 text-[#b2bfd5] marker:text-cyan-300">
+            <ul className="mt-3 list-disc pl-5 space-y-2">
               {job.highlights.map(point => <li key={point}>{point}</li>)}
             </ul>
           </article>

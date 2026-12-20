@@ -1,0 +1,10 @@
+:root {
+  --cream: #f7f5f2;
+  --soft: #e8e5e1;
+  --surface: #faf9f7;
+  --ink: #111;
+  --muted: #555;
+  --a: #111;
+  --line: #d8d5d1;
+  --width: min(90.5%, 1480px);
+}
