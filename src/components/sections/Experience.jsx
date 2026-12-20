@@ -1,67 +1,59 @@
-import { motion } from "framer-motion";
-import { experiences } from "../../data/portfolioData";
-import SectionHeading from "../ui/SectionHeading";
-import FadeIn from "../ui/FadeIn";
-
+import {
+  personalInfo,
+  experiences,
+  education,
+  skillCategories,
+} from "../../data/portfolioData";
 export default function Experience() {
   return (
-    <section id="experience" className="relative section-padding bg-navy-light/30 overflow-hidden">
-      <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent hidden md:block" />
-
-      <div className="container-custom relative">
-        <SectionHeading tag="Career" title="My Experiences" />
-
-        <div className="relative max-w-4xl mx-auto">
-          {experiences.map((exp, index) => (
-            <FadeIn key={exp.step} delay={index * 0.15}>
-              <div className="relative">
-                <div className="hidden md:flex items-center justify-center mb-12">
-                  <div className="flex items-center gap-4 w-full">
-                    <div className="flex-1 h-px bg-accent/30" />
-                    <motion.div
-                      className="w-4 h-4 rounded-full bg-accent border-4 border-navy shadow-lg shadow-accent/30"
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
-                    <span className="text-accent font-mono text-sm tracking-wider px-4">
-                      {exp.period}
-                    </span>
-                    <div className="flex-1 h-px bg-accent/30" />
-                  </div>
-                </div>
-
-                <motion.div
-                  className="glass-card rounded-sm p-6 md:p-8 mb-8 md:mb-12 mx-auto w-full max-w-3xl"
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                    <div>
-                     
-                      <h3 className="text-white text-xl md:text-2xl font-semibold mt-1">
-                        {exp.role}
-                      </h3>
-                      <p className="text-gray-400 mt-1">
-                        {exp.company}{" "}
-                        <span className="text-gray-600 md:hidden">· {exp.period}</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-2">
-                    {exp.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-gray-400 text-sm md:text-base">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </div>
-            </FadeIn>
-          ))}
+    <section className="block experience" id="experience">
+      <div id="about">
+        <small>About me</small>
+        <h2>Experience & skills</h2>
+        <p>
+          Based in {personalInfo.location}. I work across frontend and backend
+          development, with a focus on Java, Spring Boot, REST APIs and
+          real-time web applications.
+        </p>
+        <div className="actions">
+          <a className="btn" href={personalInfo.resumeUrl} download>
+            Download resume
+          </a>
         </div>
+        <details>
+          <summary>More about me</summary>
+          <p>{personalInfo.about}</p>
+        </details>
       </div>
+      <div className="experience-history">
+        {experiences.map((job) => (
+          <article className="entry" key={job.company}>
+            <small>{job.period}</small>
+            <h3>{job.role}</h3>
+            <strong>{job.company}</strong>
+            <ul className="mt-3 list-disc pl-5 space-y-2 text-[#b2bfd5] marker:text-cyan-300">
+              {job.highlights.map(point => <li key={point}>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+        <article className="entry" id="education">
+          <small>{education.period}</small>
+          <h3>{education.degree}</h3>
+          <p>{education.institution}</p>
+          <p>CGPA {education.cgpa}</p>
+        </article>
+      </div>
+      <article id="skills">
+        <h3>Technical skills</h3>
+        <dl>
+          {skillCategories.map((group) => (
+            <div key={group.title}>
+              <dt>{group.title}</dt>
+              <dd>{group.skills.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
     </section>
   );
 }

@@ -4,20 +4,18 @@ export const personalInfo = {
   subtitle:
     "Building intelligent AI solutions and scalable full-stack applications with modern technologies.",
   about:
-    "I am a B.Tech IT graduate (2022-2026) from Sri Shakthi Institute of Engineering and Technology, Coimbatore. As a passionate Full Stack Developer and AI enthusiast, I have hands-on experience in Java, Spring Boot, Angular, React, and modern AI technologies like Generative AI, LLMs, and RAG. I enjoy building scalable applications and solving real-world problems with technology.",
-  email: "s4449275@gmail.com",
+    "I build full-stack applications with Java, Spring Boot, Angular and React. My work includes REST APIs, real-time messaging, role-based access and interactive dashboards.",
+  email: "sakthivelsm2312@gmail.com",
   phone: "+91-6383794174",
   location: "Madurai, Tamil Nadu",
-  resumeUrl: "/Sakthivel_S_M_Resume.pdf",
+  resumeUrl: "/Sakthivel-SM-Resume.pdf",
 };
 
 export const navLinks = [
   { label: "Home", href: "#hero" },
-  { label: "About Me", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const socialLinks = [
@@ -50,22 +48,11 @@ export const skillCategories = [
     title: "Programming",
     skills: ["Java", "Python", "JavaScript", "TypeScript"],
   },
-  {
-    title: "Frontend",
-    skills: ["Angular", "React", "Bootstrap", "Tailwind"],
-  },
-  {
-    title: "Backend",
-    skills: ["Spring Boot", "Node.js", "Express"],
-  },
-  {
-    title: "AI",
-    skills: ["Generative AI", "LLM", "RAG", "Prompt Engineering"],
-  },
-  {
-    title: "Database & Tools",
-    skills: ["MySQL", "MongoDB", "Git", "Docker", "AWS"],
-  },
+  { title: "Frontend", skills: ["Angular", "React", "RxJS", "Bootstrap", "HTML", "CSS"] },
+  { title: "Backend & APIs", skills: ["Spring Boot", "Node.js", "Express", "REST APIs", "WebSocket"] },
+  { title: "Databases", skills: ["MySQL", "MongoDB", "Spring Data JPA", "Hibernate"] },
+  { title: "Engineering", skills: ["OOP", "Data structures and algorithms", "JWT authentication", "API integration"] },
+  { title: "Cloud & tools", skills: ["AWS", "Docker", "Git", "GitHub", "Postman", "VS Code"] },
 ];
 
 export const projects = [
@@ -74,10 +61,8 @@ export const projects = [
     title: "CareConnect",
     subtitle: "Emergency Healthcare Staffing Platform",
     tech: ["Java", "Spring Boot", "Angular", "MySQL", "WebSocket"],
-    description:
-      "A healthcare staffing platform connecting hospitals with doctors and nurses during emergency staffing needs with real-time notifications and communication.",
-    gradient: "from-red-500/20 to-orange-500/10",
-    image: "/projects/careconnect.jpg",
+    description: "Hospitals can reach nearby doctors and nurses when they need urgent shift coverage.",
+    features: ["Location-based staffing requests", "Real-time notifications and chat"],
     github: "https://github.com/sakthi2300/CareConnect",
   },
   {
@@ -85,10 +70,9 @@ export const projects = [
     title: "HobbyHub",
     subtitle: "Social Community Platform",
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    description:
-      "A social platform for discovering hobby groups, sports communities, and local events with location-based recommendations.",
-    gradient: "from-blue-500/20 to-purple-500/10",
-    image: "/projects/hobbyhub.jpg",
+    description: "People new to a city can discover local hobby groups and sports communities.",
+    features: ["Search by location and activity", "Create a community group"],
+    image: "/hobbyhub.jpeg",
     github: "https://github.com/sakthi2300/HobbyHub",
   },
   {
@@ -96,33 +80,28 @@ export const projects = [
     title: "Director Story Showcase",
     subtitle: "Creative Networking Platform",
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    description:
-      "A platform for directors to showcase stories and connect with producers for networking and collaboration.",
-    gradient: "from-emerald-500/20 to-teal-500/10",
-    image: "/projects/director.jpg",
+    description: "Directors can share scripts and story ideas with producers looking for creative collaborators.",
+    features: ["Director profiles and story uploads", "Producer feedback through likes and comments"],
     github: "https://github.com/sakthi2300/Director_Story_Showcase",
   },
 ];
 
 export const experiences = [
   {
-    
     role: "Full Stack Developer Intern",
     company: "Cryscol Solution",
     period: "Nov 2025 – Feb 2026",
     highlights: [
-      "Worked on real-time production web applications using Angular",
-      "Built reusable UI components",
-      "Developed interactive charts with Highcharts",
-      "Worked on dynamic data-driven tables",
-      "Improved application performance and stability",
+      "Developed and maintained Angular applications using TypeScript and RxJS.",
+      "Built reusable components, dynamic forms and data tables with Handsontable.",
+      "Created interactive dashboards with Highcharts and debugged UI and API issues.",
     ],
   },
 ];
 
 export const education = {
   degree: "B.Tech Information Technology",
-  institution: "Sri Shakthi Institute of Engineering and Technology",
+  institution: "Sri Shakthi Institute of Engineering and Technology, Coimbatore",
   period: "2022 – 2026",
   cgpa: "7.04",
 };

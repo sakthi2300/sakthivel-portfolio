@@ -1,35 +1,36 @@
+import { MotionConfig, motion } from "framer-motion";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ParticleBackground from "./components/ui/ParticleBackground";
 import Hero from "./components/sections/Hero";
-import About from "./components/sections/About";
-import Stats from "./components/sections/Stats";
-import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
+import Services from "./components/sections/Services";
 import Experience from "./components/sections/Experience";
-import Education from "./components/sections/Education";
 import Contact from "./components/sections/Contact";
 
-function App() {
+export default function App() {
   return (
-    <div className="relative min-h-screen bg-navy">
-      <ParticleBackground />
-      <div className="relative z-10">
+    <MotionConfig reducedMotion="user">
+      <div id="top">
+        <ParticleBackground />
+        <a className="sr-only focus:not-sr-only" href="#main">
+          Skip to content
+        </a>
         <Navbar />
-        <main>
+        <motion.main
+          id="main"
+          initial={window.location.hash ? false : { y: 6 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.25 }}
+        >
           <Hero />
-          <Stats />
-          <About />
-          <Skills />
           <Projects />
+          <Services />
           <Experience />
-          <Education />
           <Contact />
-        </main>
+        </motion.main>
         <Footer />
       </div>
-    </div>
+    </MotionConfig>
   );
 }
-
-export default App;
