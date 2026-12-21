@@ -1,3 +1,4 @@
+import CompactDetails from "../ui/CompactDetails";
 import { Activity, ArrowUpRight, Clapperboard, CodeXml, Database, Server } from "lucide-react";
 import "./PortfolioCards.css";
 import { projects } from "../../data/portfolioData";
@@ -40,17 +41,19 @@ export default function Projects() {
               <div className="project-body">
                 <small>{project.subtitle}</small>
                 <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <ul className="project-features">
-                  {project.features.map(feature => <li key={feature}>{feature}</li>)}
-                </ul>
-                <ul className="tech-badges" aria-label="Technology stack">
-                  {project.tech.map(tech => <li key={tech}>{tech}</li>)}
-                </ul>
-                <a href={project.github} target="_blank" rel="noopener noreferrer"
-                  aria-label={`View ${project.title} on GitHub (opens in a new tab)`}>
-                  View on GitHub <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
+                <CompactDetails label="Project details">
+                  <p>{project.description}</p>
+                  <ul className="project-features">
+                    {project.features.map(feature => <li key={feature}>{feature}</li>)}
+                  </ul>
+                  <ul className="tech-badges" aria-label="Technology stack">
+                    {project.tech.map(tech => <li key={tech}>{tech}</li>)}
+                  </ul>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer"
+                    aria-label={`View ${project.title} on GitHub (opens in a new tab)`}>
+                    View on GitHub <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                </CompactDetails>
               </div>
             </article>
           ))}

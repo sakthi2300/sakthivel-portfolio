@@ -8,7 +8,6 @@ export default function Hero() {
   return (
     <section className="hero" id="hero">
       <div className="hero-copy">
-        <div className="status">Available for work worldwide</div>
         <h1>Building digital<br />experiences that<br /><span>work for you.</span></h1>
         <p>Full-stack developer. Business websites. Custom web applications.</p>
         <div className="actions">

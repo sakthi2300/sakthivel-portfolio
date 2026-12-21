@@ -133,7 +133,7 @@ export default function Contact() {
     <section className="block contact" id="contact">
       <small>Contact</small>
       <h2>Let’s work together.</h2>
-      <p>Based in {personalInfo.location}, India. Available for remote work worldwide.</p>
+      <p>Based in {personalInfo.location}, India.</p>
       <div className="contact-options">
         {enquiries.map(({id, icon: Icon, title, intro, action}) => (
           <article key={id}>

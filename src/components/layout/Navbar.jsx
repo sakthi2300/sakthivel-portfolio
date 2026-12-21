@@ -10,21 +10,37 @@ export default function Navbar() {
 
   useLayoutEffect(() => {
     const bar = header.current;
+    const footer = document.querySelector("footer");
     const root = document.documentElement;
     const sections = [...document.querySelectorAll("main > section")];
     let height;
+    let alignedTarget;
+    let viewportWidth, viewportHeight;
+    function viewportChanged() {
+      return viewportWidth !== window.innerWidth || viewportHeight !== window.innerHeight;
+    }
     function update() {
+      if (viewportChanged()) return;
       setScrolled(window.scrollY > 10);
       const current = sections.filter(section =>
         section.getBoundingClientRect().top <= height + 24
       ).at(-1);
       const bottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      alignedTarget = current && Math.abs(current.getBoundingClientRect().top - height) < 2
+        ? current : null;
       const currentHash = current?.id === "projects" ? "#work" : current ? "#" + current.id : "";
       setActive(bottom ? "#contact" : currentHash);
     }
     function measure() {
+      // Keep an aligned destination in place on rotation or browser toolbar changes.
+      // A reader partway through a section retains normal browser scroll anchoring.
+      const target = viewportChanged() ? alignedTarget : null;
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+      root.style.setProperty("--footer-height", footer.getBoundingClientRect().height + "px");
       height = bar.getBoundingClientRect().height;
       root.style.setProperty("--header-height", height + "px");
+      target?.scrollIntoView({ behavior: "instant" });
       update();
     }
     function followHash() {
@@ -43,6 +59,7 @@ export default function Navbar() {
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(bar);
+    observer.observe(footer);
     observer.observe(document.querySelector("main"));
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", measure);
@@ -52,6 +69,7 @@ export default function Navbar() {
     return () => {
       observer.disconnect();
       root.style.removeProperty("--header-height");
+      root.style.removeProperty("--footer-height");
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", measure);
       window.removeEventListener("hashchange", update);
@@ -72,7 +90,7 @@ export default function Navbar() {
         }}
       >
         <a className="brand" href="#top" onClick={() => setOpen(false)}>
-          <img className="brand-logo" src="/v3-logo-black.png" alt="" width="961" height="567" />
+          <img className="brand-logo" src="/images/v4/coding-bird.svg" alt="" width="64" height="64" />
           <span className="brand-name">Sakthivel<span> S M</span></span>
         </a>
         <button

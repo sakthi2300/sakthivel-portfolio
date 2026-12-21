@@ -2,7 +2,15 @@
 @import "@fontsource-variable/inter/index.css";
 @import "./v4-tokens.css";
 
-html { scroll-padding-top: var(--header-height, 80px); }
+:root {
+  --header-height: 80px;
+  --screen: 100vh;
+  --available: calc(var(--screen) - var(--header-height));
+  --section-gap: clamp(16px, 3vh, 40px);
+}
+@supports (height: 100svh) { :root { --screen: 100svh; } }
+@supports (height: 100dvh) { :root { --screen: 100dvh; } }
+html { scroll-padding-top: var(--header-height); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   a, button { transition: color .18s, background-color .18s; }
@@ -53,7 +61,10 @@ nav {
   letter-spacing: -.04em;
 }
 .brand { display: inline-flex; align-items: center; gap: clamp(8px,.7vw,12px); justify-self: start; font-size: clamp(24px,2.55vw,42px); font-weight: 850; letter-spacing: -.065em; }
-.brand-logo { width: auto; height: clamp(24px,2.4vw,34px); object-fit: contain; flex: none; }
+.brand-logo { width: 64px; height: 64px; flex: none; }
+@media (max-width: 1024px) {
+  .brand-logo { width: clamp(44px, 5.8vw, 56px); height: auto; }
+}
 h1 span {
   display: inline-block;
   color: white;
@@ -63,6 +74,9 @@ h1 span {
   margin-top: .12em;
 }
 .nav-pages { gap: min(4vw,60px); }
+@media (min-width: 741px) and (max-width: 800px) {
+  .nav-pages { gap: 2.4vw; }
+}
 .nav-pages a { line-height: 44px; }
 nav .btn { justify-self: end; padding: .55em 1.45em; }
 #menu, .mobile-contact { display: none; }
@@ -84,18 +98,6 @@ main::before {
   height: min(57vw,950px);
   background: url(/images/v4/curves.svg) top center / 100% 100% no-repeat;
 }
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: .65em;
-  padding: .32em .82em;
-  background: var(--soft);
-  border-radius: 2em;
-  margin-left: -.55em;
-  font-size: clamp(13px,1.31vw,20px);
-  font-weight: 520;
-}
-.status::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: var(--ink); }
 h1 {
   font-weight: 835;
   font-size: min(5.05vw,83px);
@@ -151,16 +153,15 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
 @media (max-width: 740px) {
   .block { padding-block: 16px 20px; }
   :root { --width: calc(100% - clamp(32px,11vw,40px)); }
-  nav { height: 55px; display: flex; justify-content: space-between; }
-  .brand { font-size: 22px; }
-  #menu { display: inline-flex; min-height: 36px; padding: 5px 9px; border-radius: 9px; }
+  nav { height: clamp(64px, 8.2svh, 72px); display: flex; justify-content: space-between; }
+  .brand { font-size: clamp(24px, 6.7vw, 28px); }
+  #menu { display: inline-flex; min-height: 44px; padding: 8px 11px; border-radius: 10px; }
   nav .btn, .links { display: none; }
   .links.open { display: block; position: absolute; inset: 100% 0 auto; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 30px #1111; }
   .nav-pages { display: grid; gap: 0; padding: 10px 20px; }
   .mobile-contact { display: flex; align-items: center; gap: 6px; }
   .hero { display: block; padding-block: 0 10px; }
   main::before { height: 420px; top: 85px; background-size: 190% 100%; background-position: right top; }
-  .status { font-size: clamp(11px,3.1vw,14px); margin-left: 0; }
   h1 { font-size: min(8.35vw,56px); margin: .42em 0 .3em; }
   .hero p { font-size: clamp(14px,3.55vw,18px); max-width: 31ch; }
   .hero .actions { margin-top: 12px; gap: 5vw; font-size: clamp(12px,3.55vw,16px); }
@@ -196,7 +197,7 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
   content: "+";
 }
 #about details[open] summary::after {
-  content: "âˆ’";
+  content: "Ã¢Ë†â€™";
 }
 .experience-history .entry:last-child {
   padding-bottom: 0;
@@ -263,4 +264,172 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
 }
 .contact h2 {
   margin-bottom: 20px;
+}
+
+/* Only top-level nav destinations reserve a screen. Larger content grows normally. */
+:is(#hero, #work, #services, #experience) { min-height: var(--available); }
+#work, #services {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#experience { align-content: center; }
+#hero { padding-block: var(--section-gap); }
+#hero .art { height: clamp(min(32vw, 520px), calc(var(--available) - 2 * var(--section-gap)), min(43vw,710px)); }
+@media (min-width: 741px) and (max-width: 1024px) {
+  #services .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 741px) and (max-width: 1024px) and (orientation: portrait) {
+  #work .rental-intro { display: flex; flex-direction: column; align-items: stretch; }
+  #work .rental-preview { order: -1; }
+  #services .cards { gap: min(2vh, 24px); }
+  #services .service-card { padding: min(2.4vh, 28px); }
+}
+@media (max-width: 740px), (max-width: 1024px) and (orientation: portrait) {
+  #hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-evenly;
+    padding-block: clamp(8px, 2vh, 24px) var(--section-gap);
+    gap: clamp(10px, 3vh, 36px);
+  }
+  #hero .hero-copy { padding: 0; }
+  #hero h1 { font-size: clamp(34px, min(11.65vw, 7.8svh), 88px); margin: .36em 0; }
+  #hero p { font-size: clamp(15px, 4.15vw, 22px); max-width: 42ch; }
+  #hero .actions { margin-top: clamp(12px, 2vh, 24px); font-size: clamp(13px, 3.9vw, 18px); gap: 4vw; }
+  #hero .actions a { min-height: clamp(46px, 6svh, 52px); }
+  #hero .primary { padding-inline: 1.2em; }
+  #hero .art {
+    flex: 1 0 auto;
+    height: clamp(194px, 60vw, 430px);
+    max-height: min(100vw, 880px);
+    margin: 0 min(0px, calc(50% - 49vw));
+    row-gap: 6px;
+  }
+  #hero figcaption { font-size: clamp(12px, 3.4vw, 18px); }
+  main::before { top: 7vh; height: calc(var(--available) - 7vh); }
+}
+@media (min-width: 741px) and (max-width: 1024px) and (orientation: portrait) {
+  #hero h1 { font-size: min(6.8svh, 88px); margin-block: .25em; }
+  #hero p { font-size: 19px; }
+  #hero .art { height: 36svh; }
+  #hero .actions { margin-top: 16px; }
+}
+@media (max-width: 1000px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  #projects .project-visual { width: 100%; }
+
+  .compact-details summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .compact-details summary::after { content: "+"; }
+  .compact-details[open] summary::after { content: "-"; }
+  .personal-projects-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  #projects .cards .portfolio-card {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  #projects .project-body { padding: 0; }
+  #projects .project-body :is(h3, small) { min-height: 0; margin: 0; }
+  #projects .project-body h3 { margin-top: 5px; }
+  #projects .cards .portfolio-card:has(details[open]) { display: flex; align-items: stretch; }
+  .work-heading { align-items: center; padding-block: 8px; }
+  .experience { row-gap: 12px; }
+  #skills h3 { margin-bottom: 0; }
+}
+@media (max-width: 740px) {
+  .links.open { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+  .block { font-size: 14px; line-height: 1.4; padding-block: 12px 16px; }
+  .block h2 { font-size: clamp(22px,6.4vw,30px); margin-block: 6px 12px; }
+  .work-heading h2 { margin: 0; }
+  #projects .portfolio-card { padding: 12px; }
+  #projects .project-body small { font-size: 11px; letter-spacing: .04em; }
+  #projects .project-body h3 { font-size: 18px; }
+  #projects .project-visual span { display: none; }
+  #projects .project-visual svg { width: 20%; padding: 2px; }
+  #services .cards { gap: 8px; }
+  #services .service-card {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    column-gap: 8px;
+    padding: 10px;
+  }
+  #services .service-card svg { padding: 0; width: 22px; height: 22px; border: none; background: none; }
+  #services .service-card h3 { font-size: 16px; margin: 2px 0 4px; }
+  #services .service-card p { grid-column: 1 / -1; }
+  #contact .contact-options { gap: 10px; margin-top: 12px; }
+  #contact .contact-options article {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    justify-items: center;
+    align-content: start;
+    column-gap: 8px;
+    padding: 10px;
+  }
+  #contact .contact-options :is(p, button) { grid-column: 1 / -1; }
+  #contact .contact-options svg { justify-self: end; width: 22px; }
+  #contact .contact-options h3 { justify-self: start; margin: 6px 0; font-size: 20px; }
+  #contact .contact-options p { margin-bottom: 8px; }
+  #contact .contact-links { margin-top: 10px; gap: 0 12px; }
+  #contact .contact-direct { gap: 0; }
+  .rental-copy .actions { gap: 8px; }
+}
+@media (max-width: 740px) and (max-height: 780px) {
+  #services .cards { gap: 6px; }
+  #services .service-card { padding: 6px 10px; }
+  #contact .contact-links { margin-top: 2px; }
+  #contact .contact-options { gap: 6px; margin-top: 6px; }
+  #contact .contact-options article { padding-block: 6px; }
+  #contact .contact-direct { flex-direction: row; gap: 0 8px; }
+  #contact .contact-direct a[href^="mailto"] { flex-basis: 100%; justify-content: center; }
+}
+
+@media (min-width: 1001px) and (max-height: 800px) {
+  #experience, #services { padding-block: 12px; }
+  #services .service-card { padding: clamp(12px, 2vh, 16px); }
+  #services .cards { gap: 14px; }
+  #experience { row-gap: 10px; }
+  #skills dl { gap: 8px 14px; }
+  #skills dl > div { padding: 9px 12px; }
+}
+@media (min-width: 741px) and (max-height: 720px) {
+  #experience, #services, #work { font-size: 15px; line-height: 1.4; }
+  #experience .entry { padding-block: 8px; }
+  #experience .entry:first-child { padding-top: 0; }
+  #work .rental-intro { gap: 16px; }
+  #work .work-heading { padding-block: 8px; }
+  #services .service-card h3 { min-height: 0; }
+}
+
+@media (max-width: 740px) {
+  #services .service-card { padding-block: 8px; }
+  #experience .entry { padding-block: 8px; }
+  #experience .entry:first-child { padding-top: 0; }
+  #skills dl { gap: 6px; }
+  #skills dl > div { padding: 7px 10px; }
+  #skills dt, #skills dd { display: inline; }
+  #skills dt::after { content: " ? "; }
+}
+@media (max-width: 740px) and (max-height: 780px) {
+  #services .service-card { padding-block: 6px; }
+}
+@media (max-width: 740px) and (max-height: 650px) {
+  #hero { gap: 6px; padding-block: 8px; }
+  #hero .art { height: 178px; }
+  #hero h1 { margin-block: .25em; }
+  #hero .actions { margin-top: 6px; }
+}
+@media (min-width: 741px) and (max-height: 768px) {
+  #contact { padding-block: 12px; }
+  #contact .contact-options { margin-top: 14px; }
 }
