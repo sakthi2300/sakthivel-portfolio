@@ -1,3 +1,4 @@
+import Internships from "./Internships";
 import {
   personalInfo,
   experiences,
@@ -26,16 +27,6 @@ export default function Experience() {
         </details>
       </div>
       <div className="experience-history">
-        {experiences.map((job) => (
-          <article className="entry" key={job.company}>
-            <small>{job.period}</small>
-            <h3>{job.role}</h3>
-            <strong>{job.company}</strong>
-            <ul className="mt-3 list-disc pl-5 space-y-2">
-              {job.highlights.map(point => <li key={point}>{point}</li>)}
-            </ul>
-          </article>
-        ))}
         <article className="entry" id="education">
           <small>{education.period}</small>
           <h3>{education.degree}</h3>
@@ -43,6 +34,7 @@ export default function Experience() {
           <p>CGPA {education.cgpa}</p>
         </article>
       </div>
+      <Internships jobs={experiences} />
       <article id="skills">
         <h3>Technical skills</h3>
         <dl>

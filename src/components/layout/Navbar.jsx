@@ -1,5 +1,5 @@
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { navLinks } from "../../data/portfolioData";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -8,6 +8,20 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
 
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event) {
+      if (!header.current?.contains(event.target)) setOpen(false);
+    }
+    // A touch inside the menu can blur the toggle before the link gets its click.
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, [open]);
+
   useLayoutEffect(() => {
     const bar = header.current;
     const footer = document.querySelector("footer");
@@ -15,12 +29,9 @@ export default function Navbar() {
     const sections = [...document.querySelectorAll("main > section")];
     let height;
     let alignedTarget;
-    let viewportWidth, viewportHeight;
-    function viewportChanged() {
-      return viewportWidth !== window.innerWidth || viewportHeight !== window.innerHeight;
-    }
+    let viewportWidth;
     function update() {
-      if (viewportChanged()) return;
+      if (viewportWidth !== window.innerWidth) return;
       setScrolled(window.scrollY > 10);
       const current = sections.filter(section =>
         section.getBoundingClientRect().top <= height + 24
@@ -32,13 +43,12 @@ export default function Navbar() {
       setActive(bottom ? "#contact" : currentHash);
     }
     function measure() {
-      // Keep an aligned destination in place on rotation or browser toolbar changes.
-      // A reader partway through a section retains normal browser scroll anchoring.
-      const target = viewportChanged() ? alignedTarget : null;
+      // Mobile toolbar changes affect height during a swipe. Only realign on width changes.
+      const target = viewportWidth !== window.innerWidth ? alignedTarget : null;
       viewportWidth = window.innerWidth;
-      viewportHeight = window.innerHeight;
-      root.style.setProperty("--footer-height", footer.getBoundingClientRect().height + "px");
       height = bar.getBoundingClientRect().height;
+      const footerHeight = footer.getBoundingClientRect().height;
+      root.style.setProperty("--footer-height", footerHeight + "px");
       root.style.setProperty("--header-height", height + "px");
       target?.scrollIntoView({ behavior: "instant" });
       update();
@@ -60,7 +70,6 @@ export default function Navbar() {
     const observer = new ResizeObserver(measure);
     observer.observe(bar);
     observer.observe(footer);
-    observer.observe(document.querySelector("main"));
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("hashchange", update);
@@ -84,9 +93,6 @@ export default function Navbar() {
             setOpen(false);
             menu.current.focus();
           }
-        }}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
       >
         <a className="brand" href="#top" onClick={() => setOpen(false)}>

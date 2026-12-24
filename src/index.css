@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/index.css";
 @import "./v4-tokens.css";
+@import "./select.css";
 
 :root {
   --header-height: 80px;
@@ -173,7 +174,6 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
   .work-heading a { font-size: clamp(11px,3.3vw,15px); gap: 3px; }
   .work-heading svg { width: 1em; }
   .personal-projects-grid, #services .cards { grid-template-columns: minmax(0,1fr); }
-  #services .cards { grid-auto-rows: auto; }
   #services .service-card h3 { min-height: 0; }
   .actions { gap: 10px; }
   footer { font-size: 14px; }
@@ -193,12 +193,6 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
   gap: 8px;
 }
 .experience .actions { margin-top: 12px; }
-#about summary::after {
-  content: "+";
-}
-#about details[open] summary::after {
-  content: "Ã¢Ë†â€™";
-}
 .experience-history .entry:last-child {
   padding-bottom: 0;
 }
@@ -304,7 +298,7 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
     flex: 1 0 auto;
     height: clamp(194px, 60vw, 430px);
     max-height: min(100vw, 880px);
-    margin: 0 min(0px, calc(50% - 49vw));
+    margin: 0 clamp(-16px, calc(50% - 49vw), 0px);
     row-gap: 6px;
   }
   #hero figcaption { font-size: clamp(12px, 3.4vw, 18px); }
@@ -361,7 +355,8 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
     display: grid;
     grid-template-columns: 26px 1fr;
     column-gap: 8px;
-    padding: 10px;
+    align-content: center;
+    padding: 12px 14px;
   }
   #services .service-card svg { padding: 0; width: 22px; height: 22px; border: none; background: none; }
   #services .service-card h3 { font-size: 16px; margin: 2px 0 4px; }
@@ -412,16 +407,12 @@ footer { border-top: 1px solid var(--line); padding-block: clamp(14px,1.4vw,20px
 }
 
 @media (max-width: 740px) {
-  #services .service-card { padding-block: 8px; }
   #experience .entry { padding-block: 8px; }
   #experience .entry:first-child { padding-top: 0; }
   #skills dl { gap: 6px; }
   #skills dl > div { padding: 7px 10px; }
   #skills dt, #skills dd { display: inline; }
-  #skills dt::after { content: " ? "; }
-}
-@media (max-width: 740px) and (max-height: 780px) {
-  #services .service-card { padding-block: 6px; }
+  #skills dt { margin-right: .35em; }
 }
 @media (max-width: 740px) and (max-height: 650px) {
   #hero { gap: 6px; padding-block: 8px; }

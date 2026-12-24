@@ -86,16 +86,66 @@ export const projects = [
   },
 ];
 
+// Leave unknown fields empty. Cards and dialogs only render confirmed details.
 export const experiences = [
   {
+    company: "Cryscol Solutions",
     role: "Full Stack Developer Intern",
-    company: "Cryscol Solution",
     period: "Nov 2025 – Feb 2026",
-    highlights: [
-      "Developed and maintained Angular applications using TypeScript and RxJS.",
-      "Built reusable components, dynamic forms and data tables with Handsontable.",
-      "Created interactive dashboards with Highcharts and debugged UI and API issues.",
+    summary: "Built interactive tables and dashboards for a real-time company product.",
+    overview: "I worked on the frontend of a real-time product, connecting Angular components to REST APIs so users could work with data in tables, forms and charts.",
+    technologies: ["Angular", "TypeScript", "JavaScript", "RxJS", "Handsontable", "Highcharts", "REST APIs"],
+    responsibilities: [
+      "Developed and maintained Angular features in TypeScript, including reusable components and dynamic forms.",
+      "Identified and fixed issues in the interface and API integrations to improve existing workflows.",
     ],
+    features: [
+      "Built and maintained interactive data tables with Handsontable.",
+      "Created dashboard charts with Highcharts to visualize application data.",
+    ],
+    contributions: [
+      "Integrated REST API responses into frontend components and used RxJS to handle asynchronous data updates.",
+    ],
+    skills: "I improved existing workflows by fixing interface and API issues. Building the tables and charts taught me how to trace asynchronous updates from a REST response to the data users see on screen.",
+  },
+  {
+    company: "Quenoxa Global Technologies",
+    role: "Full Stack Developer Intern",
+    period: "Sep 2026 – Nov 2026",
+    summary: "Built reusable React.js components and connected them to Express.js services through REST APIs.",
+    overview: "I worked across the full web application, building interactive interfaces in React.js and developing backend services in Express.js.",
+    technologies: ["React.js", "JavaScript", "Express.js", "Node.js", "REST APIs"],
+    responsibilities: [
+      "Developed frontend components and implemented application logic in Express.js.",
+      "Debugged issues and refined existing application functionality.",
+    ],
+    features: [
+      "Built reusable UI components for interactive React.js screens.",
+    ],
+    contributions: [
+      "Connected the frontend to backend services using REST APIs to exchange data between application layers.",
+    ],
+    skills: "I gained hands-on experience following data between React.js components and Express.js services and debugging how the two layers worked together.",
+  },
+  {
+    company: "Elevate Labs",
+    role: "DevOps Intern",
+    period: "Sep 2026 – Nov 2026",
+    summary: "Worked on CI/CD pipelines with GitHub Actions and Jenkins, containerized applications with Docker and explored AWS deployments.",
+    overview: "I worked on DevOps automation, containerization and cloud deployment. I explored how automated workflows bring application builds, integration and deployment together.",
+    technologies: ["GitHub Actions", "Jenkins", "Docker", "AWS"],
+    responsibilities: [
+      "Worked on continuous integration and delivery (CI/CD) using GitHub Actions.",
+      "Explored ways to improve development and delivery workflows through automated builds and deployments.",
+    ],
+    features: [
+      "Explored and implemented Jenkins automation workflows.",
+      "Packaged applications in Docker containers.",
+    ],
+    contributions: [
+      "Worked with automated build and deployment pipelines and gained practical exposure to AWS infrastructure and cloud deployment.",
+    ],
+    skills: "I learned how CI/CD tools coordinate build and deployment steps and how containerized applications fit into cloud delivery workflows.",
   },
 ];
 

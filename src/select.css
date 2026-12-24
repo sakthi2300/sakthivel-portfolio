@@ -1,0 +1,60 @@
+/* Retain native form validation, keyboard controls and mobile pickers. */
+#top :is(.rental, .contact) select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #c9c5bf;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 16px/1.4 "Inter Variable", sans-serif;
+  letter-spacing: -.02em;
+  cursor: pointer;
+}
+#top .contact select:required:invalid { color: var(--muted); }
+#top .contact select:user-invalid { border-color: #ff9b93; }
+#top :is(.rental, .contact) select:is(:hover, :focus) { border-color: var(--ink); }
+#top select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select::picker-icon {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: auto 4px auto auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+  select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    max-height: min(320px, 45dvh);
+    overflow-y: auto;
+    margin-block: 6px;
+    padding: 5px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px #1112, 0 2px 5px #1111;
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: var(--ink);
+    font: 500 15px/1.4 "Inter Variable", sans-serif;
+    cursor: pointer;
+  }
+  select option:disabled { display: none; }
+  select option:is(:hover, :focus-visible) { background: var(--soft); }
+  select option:checked { background: var(--ink); color: white; }
+  select option::checkmark { order: 1; margin-left: auto; }
+}
