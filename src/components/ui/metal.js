@@ -1,7 +1,7 @@
 import { marks } from "./stackMarks";
 
 // Coordinates are relative to a 640 x 530 product view.
-export function drawPlatform(g) {
+export function drawPlatform(g, phase) {
   g.save();
   g.translate(0, 395);
   const metal = g.createLinearGradient(-252, 0, 252, 0);
@@ -29,6 +29,35 @@ export function drawPlatform(g) {
   g.strokeStyle = "#ffffff99";
   g.lineWidth = 1;
   g.stroke();
+  // Rotate in the plane of the disc, keeping the floor shadow and light fixed.
+  const angle = phase * Math.PI * 2;
+  g.save();
+  g.scale(1, 26 / 252);
+  g.rotate(angle);
+  g.lineCap = "round";
+  for (const start of [0, Math.PI]) {
+    g.beginPath();
+    g.arc(0, 0, 232, start, start + .84);
+    g.strokeStyle = "#ffffffad";
+    g.lineWidth = 6;
+    g.stroke();
+  }
+  g.restore();
+  // The polished rim reflects the rotating accents only on its visible half.
+  g.save();
+  g.beginPath();
+  g.ellipse(0, 0, 252, 26, 0, 0, Math.PI);
+  g.ellipse(0, 37, 252, 25, 0, Math.PI, 0, true);
+  g.clip();
+  const x = 252 * Math.cos(angle);
+  const glint = g.createLinearGradient(x - 32, 0, x + 32, 0);
+  glint.addColorStop(0, "#fff0");
+  glint.addColorStop(.5, "#fff7");
+  glint.addColorStop(1, "#fff0");
+  g.globalAlpha = Math.abs(Math.sin(angle));
+  g.fillStyle = glint;
+  g.fillRect(x - 32, 0, 64, 62);
+  g.restore();
   g.scale(1,.13);
   const reflection = g.createRadialGradient(0,0,1,0,0,175);
   reflection.addColorStop(0,"white");
@@ -134,7 +163,7 @@ function layer(g, index, t, y, pulse) {
 }
 
 const badges = [
-  ["AWS", "Docker"],
+  ["AWS", "Cloudflare"],
   ["MySQL", "MongoDB"],
   ["Express.js", "Spring Boot"],
   ["Angular", "React"],
@@ -167,9 +196,7 @@ function badge(g, name, x, y) {
 }
 
 function connect(g, side, y, phase) {
-  const point = u => side
-    ? [side * (145 + 30*u), y - 16*u + 7*Math.sin(Math.PI*u)]
-    : [7*Math.sin(Math.PI*u), y + 67 + u*17];
+  const point = u => [side * (145 + 30*u), y - 16*u + 7*Math.sin(Math.PI*u)];
   g.save();
   g.beginPath();
   for (let i=0; i<=24; i++) g.lineTo(...point(i/24));
@@ -198,10 +225,6 @@ export function drawStack(g, phase) {
     for (const side of [-1,1]) {
       connect(g, side, y, travel);
       badge(g, badges[i][side < 0 ? 0 : 1], side*244, y-16);
-    }
-    if (i === 0) {
-      connect(g, 0, y, travel);
-      badge(g, "Cloudflare", 0, y+105);
     }
     layer(g, i, t, y, pulse);
   }

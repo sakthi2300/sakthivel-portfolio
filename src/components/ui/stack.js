@@ -1,7 +1,6 @@
 import { drawPlatform, drawStack } from "./metal";
 
 export function mountStack(canvas) {
-  canvas.setAttribute("aria-label", "Frontend: Angular and React. Backend: Express.js and Spring Boot. Database: MySQL and MongoDB. Cloud: AWS, Docker and Cloudflare.");
   const g = canvas.getContext("2d");
   const cycleMs = 12000;
   let scale;
@@ -13,7 +12,7 @@ export function mountStack(canvas) {
     g.setTransform(widthScale, 0, 0, scale, canvas.width / 2, (canvas.height - 530 * scale) / 2);
     g.save();
     g.translate(0, 45);
-    drawPlatform(g);
+    drawPlatform(g, clock / cycleMs);
     g.restore();
     drawStack(g, clock / cycleMs);
   }

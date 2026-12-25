@@ -19,7 +19,7 @@ export default function Hero() {
       </div>
       <figure className="art">
         <canvas ref={canvas} role="img"
-          aria-label="Animated technology stack including React, Angular, Java, Spring Boot, MySQL, MongoDB, Docker and AWS." />
+          aria-label="Frontend: Angular and React. Backend: Express.js and Spring Boot. Database: MySQL and MongoDB. Cloud: AWS and Cloudflare." />
         <figcaption>Design. Code. Deliver.</figcaption>
       </figure>
     </section>

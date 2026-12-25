@@ -153,5 +153,5 @@ export const education = {
   degree: "B.Tech Information Technology",
   institution: "Sri Shakthi Institute of Engineering and Technology, Coimbatore",
   period: "2022 – 2026",
-  cgpa: "7.04",
+  cgpa: "6.99",
 };
