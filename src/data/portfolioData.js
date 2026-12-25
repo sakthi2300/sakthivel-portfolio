@@ -46,13 +46,13 @@ export const stats = [
 export const skillCategories = [
   {
     title: "Programming",
-    skills: ["Java", "Python", "JavaScript", "TypeScript"],
+    skills: ["Java", "Python"],
   },
-  { title: "Frontend", skills: ["Angular", "React", "RxJS", "Bootstrap", "HTML", "CSS"] },
+  { title: "Frontend", skills: ["Angular", "React", "RxJS", "Bootstrap", "HTML", "CSS", "JavaScript", "TypeScript"] },
   { title: "Backend & APIs", skills: ["Spring Boot", "Node.js", "Express", "REST APIs", "WebSocket"] },
-  { title: "Databases", skills: ["MySQL", "MongoDB", "Spring Data JPA", "Hibernate"] },
+  { title: "Databases", skills: ["MySQL", "MongoDB", "Spring Data JPA"] },
   { title: "Engineering", skills: ["OOP", "Data structures and algorithms", "JWT authentication", "API integration"] },
-  { title: "Cloud & tools", skills: ["AWS", "Docker", "Git", "GitHub", "Postman", "VS Code"] },
+  { title: "Cloud & tools", skills: ["AWS", "Docker", "Git","CICD(Github action, jenkins)", "GitHub", "Postman", "VS Code"] },
 ];
 
 export const projects = [

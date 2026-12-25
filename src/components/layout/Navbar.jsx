@@ -45,13 +45,27 @@ export default function Navbar() {
     function measure() {
       // Mobile toolbar changes affect height during a swipe. Only realign on width changes.
       const target = viewportWidth !== window.innerWidth ? alignedTarget : null;
-      viewportWidth = window.innerWidth;
+      if (viewportWidth !== window.innerWidth) {
+        viewportWidth = window.innerWidth;
+        // A toolbar or keyboard can resize the visual viewport mid-scroll.
+        // Keep the initial layout until a width change (including rotation).
+        if (viewportWidth <= 1024) {
+          root.style.setProperty("--screen", root.clientHeight + "px");
+        } else {
+          root.style.removeProperty("--screen");
+        }
+        root.toggleAttribute("data-stacked-hero",
+          viewportWidth <= 740 || (viewportWidth <= 1024 && root.clientHeight >= viewportWidth));
+      }
       height = bar.getBoundingClientRect().height;
       const footerHeight = footer.getBoundingClientRect().height;
       root.style.setProperty("--footer-height", footerHeight + "px");
       root.style.setProperty("--header-height", height + "px");
       target?.scrollIntoView({ behavior: "instant" });
       update();
+    }
+    function onResize() {
+      if (viewportWidth !== window.innerWidth) measure();
     }
     function followHash() {
       setOpen(false);
@@ -71,16 +85,18 @@ export default function Navbar() {
     observer.observe(bar);
     observer.observe(footer);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", onResize);
     window.addEventListener("hashchange", update);
     // The initial fragment may be resolved before React mounts the sections.
     followHash();
     return () => {
       observer.disconnect();
+      root.removeAttribute("data-stacked-hero");
+      root.style.removeProperty("--screen");
       root.style.removeProperty("--header-height");
       root.style.removeProperty("--footer-height");
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("hashchange", update);
     };
   }, []);
